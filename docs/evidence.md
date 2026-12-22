@@ -11,6 +11,7 @@ python benchmark/realframe_parallax.py          # writes results/cups2/, compare
 
 - Cleanly detected and graded: 109 scenes, **99 correct**. Detection failures: 4 (three clear glass, one tape roll).
 - Relative parallax at 1,400 px wide (10th–90th percentile): flat prints 2–13 px (median 6), real objects standing on the table 13–70 px (median 38). The ranges touch at the threshold, which is where the misses are.
+- On the selected 89 pairs, the original check got 84 right (49 of 53 flat and 35 of 36 raised). The selection excludes six scenes each of bare tables, clear glasses, tape rolls and low boxes lying flat.
 - The failures are listed in [known-issues.md](known-issues.md).
 
 ## Real photos: Gemini Robotics-ER vs the check
@@ -33,10 +34,11 @@ Gemini passed 10 of 15 flat decoys as real. The check marked all 15 as flat and 
 
 Single photos with a green target and a real object at some offset. The check measures the gap in cm from the fiducial dots (2 cm tolerance). Gemini is asked for PASS/FAIL and to point at object and target.
 
-- 22 measured scenes over two batches. Gemini's verdict agreed with the measurement in all 22; no false passes here.
-- What the measurement adds is the number: the gap and the correction vector, in cm. Gemini's own points implied gaps usually within 1 cm of the measured ones, at most 2.2 cm off.
+The [first batch](../results/recorded/placement/placement_precision.json) produced nine numerical gaps and the [second](../results/recorded/placement2/placement_precision.json) produced thirteen. In the second batch, `Placement 00` shows no mug. Excluding its 2.22 cm detector output leaves **21 usable gap estimates** across the two batches.
 
-So, honestly: with real objects placed visibly off target, the model's judgment was fine. Its failure on this rig was the decoys.
+On the 12 second-batch photographs with a visible mug, Gemini and the instrument agreed on every verdict. Both passed the example at 0.58 cm and rejected the other 11, starting at 4.70 cm. No photograph tested the 2 cm cutoff closely.
+
+The gaps inferred from Gemini’s points differed from the instrument’s estimates by **0.41 cm on average** in absolute terms across those 12 photographs. Both methods used the same images. Establishing physical accuracy would require an independent distance measurement.
 
 ## Synthetic, pre-registered (exact reproduction)
 
