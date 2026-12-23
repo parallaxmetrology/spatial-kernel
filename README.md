@@ -55,7 +55,7 @@ The synthetic v2 run is the honest one: its predictions were filed before it ran
 
 ## Not in this repository
 
-The research also includes an **authority-separated auditor** for robot outcomes and VLA training data: a system-owned contract decides what counts as success, independent evidence executes it, and missing evidence yields ABSTAIN instead of an inferred PASS. Its study design is [public](https://www.parallaxmetrology.com/spatial_pm.html); the code isn't here. The *Confidence without correctness* result (a learned box moved 2.4% while the object's true visible extent moved 67.7%) comes from that work and isn't reproduced by this repo.
+A separate [robot outcome study](https://parallaxmetrology.com/spatial_pm.html#robot-trials) asks whether the robot left a yellow heart in place. As the arm uncovers the heart, the area of the model’s box changes by 62.3% and the visible yellow area changes by 67.7% between frames 0 and 13. Visibility changed enough that the auditor withholds its verdict on movement. This repository does not include the auditor.
 
 If you run robot evaluation or a VLA data pipeline and want to test it on your data: **russellgparrish@gmail.com**.
 
